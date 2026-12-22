@@ -51,6 +51,28 @@ SteemNova expansion goes as follows:
 7. Fix all known bugs
 8. Complete new design
 
+## Docker development
+
+From a Linux checkout with Docker and Python 3.8 or later, run:
+
+```sh
+./dev/start.sh
+```
+
+Open `http://127.0.0.1:3000/` and sign in as `developer`. The script prints the path to the generated local password. The Administration link prompts for the same password. The first run initializes the database. Later runs reuse the existing database volume and local configuration.
+
+For a personal Codex Cloud preview, enable HTTP port 3000 and use its exact hostname without the scheme or path:
+
+```sh
+FRONTIER_BIND_ADDRESS=0.0.0.0 FRONTIER_PREVIEW_HOST='<preview hostname>' ./dev/start.sh
+```
+
+Open the HTTPS preview URL from Codex. The preview hostname lets PHP generate the correct links and secure session cookies behind the Cloud gateway.
+
+Use `FRONTIER_PORT` to choose a different host port and `FRONTIER_INSTANCE` to use separate container, network, and volume names. Use a separate checkout for each instance because the game stores its local configuration and cache there. `FRONTIER_STATE_DIR` locates credentials outside the checkout and defaults to a sibling folder named `.frontier-setup` for the default instance. For dependency preparation without starting containers, run `./dev/start.sh --build-only`.
+
+See [CHANGELOG.md](CHANGELOG.md) for changes and [AGENTS.md](AGENTS.md) for the Git and release workflow.
+
 ## Local installation
 
 - Clone the repo: `git clone https://github.com/steemnova/steemnova`

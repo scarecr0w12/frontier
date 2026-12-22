@@ -1,0 +1,9 @@
+/cache/*
+!/cache/.htaccess
+/includes/backups/*
+!/includes/backups/.gitkeep
+/includes/config.php
+/includes/ENABLE_INSTALL_TOOL
+/includes/error.log
+/.env
+/.env.local
